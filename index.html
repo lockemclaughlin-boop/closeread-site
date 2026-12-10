@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-ground="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closeread | Cold outbound, run for you by Locke McLaughlin</title>
+<meta name="description" content="I'm Locke McLaughlin. I run cold outbound for B2B firms that sell something high ticket. My AI agents read every company, check every address and draft the opening line. I approve what goes out and you take the calls.">
+<link rel="canonical" href="https://closereadgtm.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Closeread">
+<meta property="og:url" content="https://closereadgtm.com/">
+<meta property="og:title" content="Closeread | Cold outbound, run for you by Locke McLaughlin">
+<meta property="og:description" content="I'm Locke McLaughlin. I run cold outbound for B2B firms that sell something high ticket. My AI agents read every company, check every address and draft the opening line. I approve what goes out and you take the calls.">
+<meta name="theme-color" content="#2233e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232233e6'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23ffd83a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #2233e6; --navy: #0a0f3c; --paper: #f6f5f0; --yellow: #ffd83a;
+    --pad: 56px;
+    --bar: 84px;
+    --display: 650 1em/1 "Archivo", Arial, sans-serif;
+  }
+  @media (max-width: 1280px) { :root { --pad: 44px; } }
+  @media (max-width: 820px) { :root { --pad: 28px; } }
+  @media (max-width: 480px) { :root { --pad: 20px; } }
+  /* each ground sets the same roles; the page and every slide read them */
+  [data-ground="cobalt"] { --bg: #2233e6; --fg: #f6f5f0; --dim: #d3d8fd; --acc: #ffd83a; --acc-fg: #0a0f3c; --rule: rgba(246,245,240,.28); }
+  [data-ground="navy"]   { --bg: #0a0f3c; --fg: #f6f5f0; --dim: #b4bcee; --acc: #ffd83a; --acc-fg: #0a0f3c; --rule: rgba(246,245,240,.22); }
+  [data-ground="paper"]  { --bg: #f6f5f0; --fg: #0a0f3c; --dim: #3b4270; --acc: #2233e6; --acc-fg: #f6f5f0; --rule: rgba(10,15,60,.2); }
+  [data-ground="yellow"] { --bg: #ffd83a; --fg: #0a0f3c; --dim: #3d3500; --acc: #2233e6; --acc-fg: #f6f5f0; --rule: rgba(10,15,60,.28); }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-color: var(--fg) var(--bg); scrollbar-width: thin; }
+  body {
+    margin: 0; color: var(--fg); background: var(--bg);
+    font: 400 17px/1.45 "Archivo", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+  ::selection { background: var(--acc); color: var(--acc-fg); }
+  :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+  h1, h2, p, ol, dl, dd { margin: 0; }
+  p, dd { text-wrap: pretty; }
+  .skip { position: fixed; left: 12px; top: -80px; z-index: 20; background: var(--paper); color: var(--navy); padding: 12px 16px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+
+  #px { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+  /* fixed deck chrome: wordmark, tracker, the one action */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 6; height: var(--bar);
+    display: flex; align-items: center; gap: clamp(20px, 3.6vw, 56px);
+    padding: 0 var(--pad); background: var(--bg); color: var(--fg);
+    transition: background-color .35s cubic-bezier(.2,.7,.2,1), color .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .brand { font-weight: 700; font-stretch: 112%; font-size: 28px; letter-spacing: -.02em; text-decoration: none; line-height: 1; }
+  .tracker { display: flex; gap: clamp(14px, 2vw, 30px); list-style: none; padding: 0; font-size: 16px; }
+  .bar nav { flex: 1; min-width: 0; }
+  .tracker a { display: block; padding: 8px 0 6px; color: var(--dim); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tracker a:hover { color: var(--fg); }
+  .tracker a[aria-current] { color: var(--fg); border-bottom-color: var(--acc); }
+  .act, .send {
+    display: inline-block; background: var(--acc); color: var(--acc-fg); border: 0; border-radius: 0;
+    font: 600 17px/1 "Archivo", sans-serif; padding: 15px 22px; text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: background-color .15s cubic-bezier(.2,.7,.2,1), color .15s cubic-bezier(.2,.7,.2,1);
+  }
+  /* hover is an ink swap, never a shadow: the deck stays flat */
+  .act:hover { background: var(--fg); color: var(--bg); }
+  .act:active { background: var(--acc); color: var(--acc-fg); }
+  html[data-last] .act { visibility: hidden; }
+  .act .short { display: none; }
+
+  /* the pager plate runs to the corner of the slide, so no pixel shows in a sliver beside it */
+  .pager {
+    position: fixed; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 14px;
+    background: var(--bg); color: var(--fg); padding: 10px var(--pad) 26px 16px;
+    font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums;
+    transition: background-color .35s cubic-bezier(.2,.7,.2,1), color .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .pager span span { font-weight: 400; color: var(--dim); }
+  .pager button, .pause {
+    width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: transparent; color: inherit;
+    border: 1.5px solid currentColor; border-radius: 0; cursor: pointer; padding: 0;
+  }
+  .pager button:hover:not(:disabled), .pause:hover { background: var(--fg); color: var(--bg); }
+  .pager button:disabled { opacity: .35; cursor: default; }
+  .pager svg, .pause svg { width: 20px; height: 20px; }
+  /* one control stops everything that moves on its own */
+  .pause .i-play, html[data-paused] .pause .i-pause { display: none; }
+  html[data-paused] .pause .i-play { display: inline; }
+
+  /* slides */
+  .slide { position: relative; background: var(--bg); color: var(--fg); padding: calc(var(--bar) + 22px) var(--pad) 30px; }
+  .slide > * { position: relative; z-index: 2; }
+  .slide > .exhibit { z-index: auto; }
+  h1, h2 { font: var(--display); font-stretch: 112%; letter-spacing: -.028em; text-wrap: balance; }
+  h1 { font-size: clamp(34px, min(5.3vw, 9.2vh), 96px); }
+  h1 span { display: block; }
+  h2 { font-size: clamp(27px, min(3.5vw, 6.3vh), 64px); line-height: 1.04; max-width: 24em; }
+  .lede { font-size: clamp(17px, 1.55vw, 24px); line-height: 1.42; color: var(--dim); max-width: 30em; margin-top: clamp(14px, 2.4vh, 26px); }
+  .cap { font-size: 16px; line-height: 1.45; max-width: 38em; background: var(--bg); padding: 8px 14px 8px 12px; margin-left: -12px; }
+  .cap b { font-weight: 650; font-variant-numeric: tabular-nums; }
+  /* the key: a square of the ink it names, set in the caption sentence */
+  .sw { display: inline-block; width: .68em; height: .68em; margin-right: .38em; }
+  .sw.y { background: #ffd83a; } .sw.w { background: #f6f5f0; } .sw.p { background: #7f8eff; }
+  .sw.b { background: #2f43f0; } .sw.c { background: #2233e6; } .sw.n { background: #0a0f3c; }
+  @media (hover: none) { .hov { display: none; } }
+  .cap .num { display: none; font-variant-numeric: tabular-nums; }
+  .exhibit { min-height: 120px; }
+
+  /* slide two: the target sentence */
+  .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); margin-top: clamp(12px, 2.2vh, 24px); align-items: start; }
+  .two p { color: var(--dim); max-width: 36em; }
+  /* two fixed lines and a reserved line for the answer: a new target never moves the type or the exhibit */
+  .two .target { color: var(--fg); font-size: clamp(17px, 1.55vw, 24px); font-weight: 500; line-height: 1.6; }
+  .target > span { display: block; }
+  .target select {
+    appearance: none; -webkit-appearance: none; font: inherit; font-weight: 650; color: var(--fg); cursor: pointer;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f6f5f0' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center / 12px 8px;
+    border: 0; border-bottom: 2px solid var(--fg); border-radius: 0; padding: 0 24px 1px 2px; margin: 0 2px;
+  }
+  .target select:hover { background-color: rgba(246,245,240,.1); }
+  .target option { color: var(--navy); background: var(--paper); }
+  .target output { display: block; min-height: 1.6em; color: var(--dim); font-weight: 400; font-size: 17px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .target output b { color: var(--fg); font-weight: 650; }
+
+  /* slide three: the stage row under the stacks */
+  .stages { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 14px; list-style: none; padding: 0; margin-top: 12px; }
+  .axis { display: none; }
+  .stages { counter-reset: st; }
+  .stages li { counter-increment: st; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; font-size: 15px; line-height: 1.38; color: var(--dim); }
+  .stages canvas { display: block; width: 44px; height: 44px; margin-bottom: 8px; }
+  .stages span { display: block; }
+  .stages strong { display: block; color: var(--fg); font-weight: 650; font-size: 17px; }
+  .stages em { display: block; font-style: normal; color: var(--fg); font-weight: 650; font-variant-numeric: tabular-nums; padding-top: 6px; }
+  .stages li.you strong, .stages li.you em { color: var(--acc); }
+
+  /* slide four: the month */
+  .cal { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 0 18px; margin-top: clamp(14px, 2.6vh, 28px); min-height: 0; }
+  .cal ol { list-style: none; padding: 0; display: grid; grid-template-rows: repeat(7, 1fr); }
+  .cal li { display: flex; align-items: center; font-size: 16px; line-height: 1.2; color: var(--dim); }
+  .cal li.you { color: var(--acc); font-weight: 650; }
+  .weeks { grid-column: 2; display: grid; grid-template-columns: repeat(30, 1fr); font-size: 15px; color: var(--dim); padding-top: 8px; }
+  .weeks span { grid-column: span 7; }
+  .weeks span:last-child { grid-column: span 2; }
+
+  /* slide five and six */
+  .who { font-size: clamp(17px, min(1.35vw, 2.2vh), 24px); }
+  .who p { max-width: 34em; margin-top: clamp(14px, 2.6vh, 32px); }
+  .who .facts + p { color: var(--dim); }
+  .facts { max-width: 34em; margin-top: clamp(14px, 2.6vh, 32px); border-bottom: 1px solid var(--rule); }
+  .facts div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0 16px; padding: clamp(10px, 1.4vh, 16px) 0; border-top: 1px solid var(--rule); }
+  .facts dt { font-weight: 650; }
+  .facts dd { color: var(--dim); }
+  .qa { margin-top: clamp(14px, 3vh, 34px); max-width: 1180px; }
+  .qa div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 0 clamp(18px, 3vw, 48px); padding: 15px 0; border-top: 1px solid var(--rule); }
+  .qa dt { font-weight: 650; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.3; }
+  .qa dd { color: var(--dim); max-width: 34em; }
+
+  /* slide seven: the ask */
+  .ask { margin-top: clamp(16px, 3.4vh, 34px); max-width: 760px; }
+  .ask label { display: block; font-weight: 650; margin-bottom: 8px; }
+  .ask .row { display: flex; }
+  .ask input {
+    flex: 1; min-width: 0; font: 400 18px/1.2 "Archivo", sans-serif; color: var(--navy); background: var(--paper); caret-color: var(--cobalt);
+    border: 2px solid var(--navy); border-right: 0; border-radius: 0; padding: 15px 16px;
+  }
+  .ask input::placeholder { color: #3b4270; }
+  .ask input:focus-visible { outline-offset: 0; }
+  .ask .send { border: 2px solid var(--navy); background: var(--cobalt); color: var(--paper); }
+  .ask .send:hover { background: var(--navy); color: var(--yellow); }
+  .ask .send:active { background: var(--cobalt); color: var(--paper); }
+  .ask [role="status"] { min-height: 1.5em; margin-top: 10px; font-weight: 500; }
+  .ask [role="status"].err { font-weight: 650; }
+  .small { color: var(--dim); margin-top: 6px; }
+
+  /* wide screens: every slide is a grid that holds one exhibit */
+  @media (min-width: 1100px) {
+    .slide {
+      min-height: 100svh;
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; row-gap: 0;
+    }
+    .slide > * { grid-column: 1; }
+    .slide > .exhibit, .slide > .cal { margin-top: clamp(12px, 2.4vh, 26px); }
+    .cap { align-self: end; justify-self: start; margin-top: 10px; max-width: min(38em, calc(100% - 300px)); }
+    .bleed { margin: clamp(12px, 2.4vh, 26px) calc(var(--pad) * -1) -30px !important; grid-row: 3 / 5; }
+    /* over a full bleed exhibit the caption plate runs to the left and bottom edges of the slide */
+    .bleed + .cap {
+      grid-row: 4; margin: 10px 0 -30px calc(var(--pad) * -1); padding: 10px 16px 30px var(--pad);
+      max-width: min(calc(38em + var(--pad) + 16px), calc(100% - 300px + var(--pad)));
+    }
+    #system { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+    .stages em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+    #month { grid-template-rows: auto minmax(0, 1fr) auto; }
+    #month .cal { grid-template-rows: minmax(0, 1fr) auto; }
+    #who { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: clamp(24px, 4vw, 64px); grid-template-rows: auto minmax(0, 1fr) auto; }
+    #who .who { grid-column: 1; grid-row: 1 / 3; }
+    #who .exhibit { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+    #who .cap { grid-column: 1 / 3; grid-row: 3; }
+    #terms .bleed { min-height: 0; }
+    #next { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  }
+  /* deck mode: wide and tall enough, so one slide per screen, snapped */
+  @media (min-width: 1100px) and (min-height: 700px) {
+    html { scroll-snap-type: y mandatory; scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    .slide { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+    .bar .pause { display: none; }
+  }
+  /* wide but short, a laptop with browser bars: the same slides on a free scroll, exhibits keep a working height */
+  @media (min-width: 1100px) and (max-height: 699.98px) {
+    .pager { display: none; }
+    .exhibit { min-height: 300px; }
+    #who .exhibit { min-height: 380px; }
+    #terms .bleed { min-height: 200px; }
+    .cap { max-width: 38em; }
+    .bleed + .cap { max-width: calc(38em + var(--pad) + 16px); }
+  }
+  /* narrow deck screens: the wordmark and the seven slide links tighten a step so the links clear the action */
+  @media (min-width: 1100px) and (max-width: 1239.98px), (min-width: 1100px) and (max-width: 1399.98px) and (max-height: 699.98px) {
+    .bar { gap: 20px; }
+    .brand { font-size: 24px; }
+    .tracker { gap: 16px; font-size: 15px; }
+  }
+  /* the same screens when short: the pause control sits in the bar too, so the action takes its handout size */
+  @media (min-width: 1100px) and (max-width: 1399.98px) and (max-height: 699.98px) {
+    .act { font-size: 15px; padding: 12px 14px; }
+  }
+  /* handout mode, narrow screens: the same slides as one continuous printed deck */
+  @media (max-width: 1099.98px) {
+    :root { --bar: 68px; }
+    .bar nav, .pager { display: none; }
+    .bar { gap: 12px; }
+    .brand { margin-right: auto; }
+    .act { font-size: 15px; padding: 12px 14px; }
+    .slide { padding: 44px var(--pad) 40px; scroll-margin-top: calc(var(--bar) - 20px); }
+    .slide:first-of-type { padding-top: calc(var(--bar) + 30px); scroll-margin-top: 0; }
+    .exhibit { height: 300px; margin-top: 24px; }
+    .bleed { margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
+    .cap { margin-top: 12px; }
+    .cap .num { display: block; font-weight: 650; color: var(--dim); margin-top: 6px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    #market .exhibit { height: auto; aspect-ratio: 160 / 54; }
+    .axis { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 15px; font-weight: 650; color: var(--dim); padding-top: 6px; font-variant-numeric: tabular-nums; }
+    /* the stage row becomes one ruled list: glyph, number and name, count at the right, one line under */
+    .stages { display: block; margin-top: 16px; border-bottom: 1px solid var(--rule); }
+    .stages li {
+      grid-row: auto; grid-template-rows: auto; grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-areas: "g n c" "g d d"; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--rule);
+    }
+    .stages canvas { grid-area: g; margin: 0; }
+    .stages strong { grid-area: n; }
+    .stages strong::before { content: counter(st) ". "; }
+    .stages span { grid-area: d; }
+    .stages em { grid-area: c; padding: 0; text-align: right; }
+    .cal { grid-template-columns: minmax(0, 1fr); }
+    .cal ol { display: block; columns: 2; column-gap: 18px; margin-bottom: 4px; }
+    .cal li { padding: 3px 0; break-inside: avoid; }
+    .cal ol { counter-reset: row; }
+    .cal li { counter-increment: row; }
+    .cal li::before { content: counter(row) ". "; white-space: pre; font-variant-numeric: tabular-nums; }
+    .cal .exhibit { height: 250px; margin-top: 12px; }
+    .weeks { grid-column: 1; padding-left: 22px; }
+    #who .exhibit { height: 320px; }
+    #terms .exhibit { height: 110px; }
+    .qa div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .ask .row { flex-wrap: wrap; gap: 10px; }
+    .ask input { flex-basis: 100%; border-right: 2px solid var(--navy); }
+  }
+  /* phones: the wordmark scales with the screen and the action shortens to two words */
+  @media (max-width: 479.98px) {
+    .brand { font-size: clamp(20px, 5.9vw, 24px); }
+    .act .full { display: none; }
+    .act .short { display: inline; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    #market .exhibit { aspect-ratio: 80 / 104; }
+    .cal ol { columns: 1; }
+  }
+  /* a short deck screen: tighter rows, and the city stays in the sentence above the facts */
+  @media (max-height: 780px) { .qa div { padding: 10px 0; } .facts div { padding: 8px 0; } }
+  @media (min-width: 1100px) and (max-height: 780px) { .facts div:first-child { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .pager, .act, .send { transition: none; }
+    .pager .pause, .bar .pause { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#offer">Skip to the first slide</a>
+<canvas id="px" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#offer" aria-label="Closeread, first slide">closeread</a>
+  <nav aria-label="Slides">
+    <ol class="tracker">
+      <li><a href="#offer">The offer</a></li>
+      <li><a href="#market">The bet</a></li>
+      <li><a href="#system">How it works</a></li>
+      <li><a href="#month">First month</a></li>
+      <li><a href="#who">Who runs it</a></li>
+      <li><a href="#terms">Ground rules</a></li>
+      <li><a href="#next">Next steps</a></li>
+    </ol>
+  </nav>
+  <button type="button" class="pause" aria-label="Pause the animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5.5 3l11 7-11 7z"/></svg></button>
+  <a class="act" href="#next"><span class="full">Ask for a sample list</span><span class="short">Sample list</span></a>
+</header>
+
+<main>
+  <section class="slide" id="offer" data-ground="cobalt" data-f="field" aria-labelledby="t1">
+    <h1 id="t1"><span>I run your outbound.</span> <span>AI agents read every company</span> <span>before anyone gets an email.</span></h1>
+    <p class="lede">I'm Locke McLaughlin. I work with B2B firms that sell something high ticket. My AI agents read each company's website, check every address and draft an opening line. I approve what goes out, I answer the replies, and you take the calls.</p>
+    <div class="exhibit bleed"></div>
+    <p class="cap"><b>Exhibit 1.</b> A made-up market of 8,000 companies. Each pixel is one company, and all of them get read before anyone is emailed. <i class="sw y"></i>The yellow ones passed every check and were approved to send. <span class="hov">Move your cursor across it.</span> <span class="num">1 / 7</span></p>
+  </section>
+
+  <section class="slide" id="market" data-ground="navy" data-f="grid" aria-labelledby="t2">
+    <h2 id="t2">Cold email still gets answered when someone reads the company first.</h2>
+    <div class="two">
+      <p>Sending got cheap, so everyone sends more and spam filters keep getting stricter. The slow part was always reading a company's website until you can say one true thing about it. AI agents can do that for a whole list now. That's the bet I built Closeread on.</p>
+      <p class="target">
+        <span>Pick a target: <select id="rSector" aria-label="Sector">
+          <option>Industrial services</option><option>Healthcare services</option><option>Business services</option><option>Software</option><option>Distribution</option>
+        </select></span>
+        <span>firms with <select id="rSize" aria-label="Company size">
+          <option>10 to 50</option><option>50 to 250</option><option>250 to 1,000</option>
+        </select> staff.</span>
+        <output id="passLine" for="rSector rSize" aria-live="polite">Agents are reading 8,000 companies.</output>
+      </p>
+    </div>
+    <div class="exhibit"></div>
+    <p class="cap"><b>Exhibit 2.</b> The same 8,000 companies, read and then sorted. <i class="sw y"></i><b data-n="4">244</b> passed every check and were approved to send. <i class="sw p"></i><b data-n="123">540</b> dropped out at one: the website didn't back up the fit, no owner or partner could be found, or the email address failed. The dim <b data-n="0">7,216</b> were never in the target. The numbers are made up. <span class="num">2 / 7</span></p>
+  </section>
+
+  <section class="slide" id="system" data-ground="cobalt" data-f="stacks" aria-labelledby="t3">
+    <h2 id="t3">The list goes through eight stages, and most companies never get an email.</h2>
+    <div class="exhibit"></div>
+    <div class="axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <ol class="stages">
+      <li><canvas data-glyph="signal" aria-hidden="true"></canvas><strong>Find</strong><span>Finds companies that look like your best customers.</span><em data-count="0">7,216 outside the target</em></li>
+      <li><canvas data-glyph="scan" aria-hidden="true"></canvas><strong>Read</strong><span>Reads each company's own website to confirm the fit.</span><em data-count="1">343 stopped here</em></li>
+      <li><canvas data-glyph="filter" aria-hidden="true"></canvas><strong>Pick</strong><span>Picks one to three people per company, by role.</span><em data-count="2">146 stopped here</em></li>
+      <li><canvas data-glyph="check" aria-hidden="true"></canvas><strong>Verify</strong><span>Checks every address before it goes on the list.</span><em data-count="3">51 stopped here</em></li>
+      <li><canvas data-glyph="type" aria-hidden="true"></canvas><strong>Draft</strong><span>A short plain text email around one true fact. No links.</span><em data-count="4" data-word="drafted">244 drafted</em></li>
+      <li class="you"><canvas data-glyph="gate" aria-hidden="true"></canvas><strong>Your approval</strong><span>You sign off on the list and the wording before anything is sent.</span><em data-count="4" data-word="approved">244 approved</em></li>
+      <li><canvas data-glyph="send" aria-hidden="true"></canvas><strong>Send</strong><span>Separate warmed up domains. Pauses if bounces pass 3 percent.</span><em data-count="4" data-word="sent">244 sent</em></li>
+      <li><canvas data-glyph="bars" aria-hidden="true"></canvas><strong>Learn</strong><span>One change per test. What I learn goes into the next list.</span><em>Next list</em></li>
+    </ol>
+    <p class="cap"><b>Exhibit 3.</b> Where each of the 8,000 dropped out, for the target you picked in Exhibit 2. Every square is one company. <i class="sw y"></i>The yellow ones got a draft, your approval and an email. Made-up numbers. <span class="num">3 / 7</span></p>
+  </section>
+
+  <section class="slide" id="month" data-ground="navy" data-f="calendar" aria-labelledby="t4">
+    <h2 id="t4">If you say yes today, the first emails go out in about a week.</h2>
+    <div class="cal">
+      <ol>
+        <li class="you">You: kickoff, then sign off</li>
+        <li>Sending domains warm up</li>
+        <li>I build and verify the list</li>
+        <li>I write the three emails</li>
+        <li>Emails go out, weekdays only</li>
+        <li>I answer replies the same day</li>
+        <li>A one page report each week</li>
+      </ol>
+      <div class="exhibit"></div>
+      <div class="weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span></span></div>
+    </div>
+    <p class="cap"><b>Exhibit 4.</b> An example first month, one column per day. <i class="sw w"></i>White is a day of work on that row. <i class="sw b"></i>Blue is the week the domains warm up before anything is sent. <i class="sw y"></i>Yellow is the two days I need you: a 30 minute kickoff, then your sign off on the list and the emails. <span class="num">4 / 7</span></p>
+  </section>
+
+  <section class="slide" id="who" data-ground="cobalt" data-f="sphere" aria-labelledby="t5">
+    <div class="who">
+      <h2 id="t5">Closeread is one person, so you always talk to the one doing the work.</h2>
+      <p>I'm Locke McLaughlin and I run Closeread from Dallas. I've built and run cold outbound from the first list to the weekly report, including the boring parts like address checks and deliverability.</p>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
+        <div><dt>Studying</dt><dd>Master's in AI in Business at SMU Cox, graduating May 2027</dd></div>
+        <div><dt>Graduated</dt><dd>University of Miami</dd></div>
+        <div><dt>Training</dt><dd>Clay GTM engineering cohort, through December 2026</dd></div>
+      </dl>
+      <p>Closeread is new. I'm working with my first clients now and don't have results to show you yet. When I do, and they say I can share them, they'll go here.</p>
+    </div>
+    <div class="exhibit"></div>
+    <p class="cap"><b>Exhibit 5.</b> All 8,000 pixels in one shape. <i class="sw y"></i>The yellow one is me. <span class="num">5 / 7</span></p>
+  </section>
+
+  <section class="slide" id="terms" data-ground="paper" data-f="strip" aria-labelledby="t6">
+    <h2 id="t6">I don't promise a number of meetings. Here is what you can hold me to.</h2>
+    <dl class="qa">
+      <div><dt>I never send from your main domain.</dt><dd>The emails go out from separate domains I set up and warm up for the campaign, so your real one is never at risk.</dd></div>
+      <div><dt>The agents never send on their own.</dt><dd>They only read, check and write drafts. Deciding who fits, reviewing the drafts and answering replies is my job.</dd></div>
+      <div><dt>The emails go out under your name.</dt><dd>Yours, or someone else's at your firm, from a mailbox set up for the campaign.</dd></div>
+      <div><dt>You get a one page report every week.</dt><dd>What went out, who replied, what I learned and what changes next week. If the news is bad, you hear it that week.</dd></div>
+      <div><dt>Here is what I need from you.</dt><dd>Your OK on the list and the emails, two or three sentences of real proof about your firm, a calendar, and an answer within a business day when I hand you a reply.</dd></div>
+    </dl>
+    <div class="exhibit bleed"></div>
+    <p class="cap"><b>Exhibit 6.</b> The same made-up market, still being read. <i class="sw n"></i>The darkest pixels passed every check for the target you picked in Exhibit 2. <span class="num">6 / 7</span></p>
+  </section>
+
+  <section class="slide" id="next" data-ground="yellow" data-f="twenty" aria-labelledby="t7">
+    <h2 id="t7">Tell me who you sell to and I'll send you the first twenty accounts I'd start with, free.</h2>
+    <form class="ask" id="ask" novalidate>
+      <label for="who-input">Who do you sell to?</label>
+      <div class="row">
+        <input id="who-input" name="who" type="text" autocomplete="off" placeholder="Texas HVAC firms with 20 to 100 staff" aria-describedby="askMsg">
+        <button class="send" type="submit">Ask for a sample list</button>
+      </div>
+      <p id="askMsg" role="status"></p>
+      <p class="small">Or email me at <a id="mail" href="mailto:hello@closereadgtm.com">hello@closereadgtm.com</a>. If the list looks right, we talk. If it doesn't, I won't follow up.</p>
+    </form>
+    <div class="exhibit bleed"></div>
+    <p class="cap"><b>Exhibit 7.</b> <i class="sw c"></i>The blue ones are twenty accounts picked out of the made-up market. Closeread is operated by Locke McLaughlin in Dallas, Texas. <span class="num">7 / 7</span></p>
+  </section>
+</main>
+
+<div class="pager" role="group" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+  <span><b id="pn">1</b> <span>/ 7</span></span>
+  <button type="button" id="nx" aria-label="Next slide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+  <button type="button" class="pause" aria-label="Pause the animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5.5 3l11 7-11 7z"/></svg></button>
+</div>
+
+<script>
+(() => {
+/* one place to change the contact address */
+const EMAIL = "hello@closereadgtm.com";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const deckMQ = matchMedia("(min-width: 1100px) and (min-height: 700px)");
+const wideMQ = matchMedia("(min-width: 1100px)");
+const root = document.documentElement;
+let paused = false;
+const still = () => reduce || paused;                    // nothing moves on its own: no clock, every timed step is finished
+const slides = [...document.querySelectorAll(".slide")], S = slides.length;
+const exhibits = slides.map(s => s.querySelector(".exhibit"));
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const ease = k => k * k * (3 - 2 * k);
+const fmt = n => n.toLocaleString("en-US");
+
+/* ---------- the market: 8,000 made-up companies, one pixel each ---------- */
+const COLS = 160, ROWS = 50, N = COLS * ROWS;
+const rng = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20261208);
+const sector = new Uint8Array(N), band = new Uint8Array(N), okSite = new Uint8Array(N), okOwner = new Uint8Array(N), okAddr = new Uint8Array(N);
+const jit = new Float32Array(N), twenty = new Uint8Array(N);
+for (let i = 0; i < N; i++) {
+  sector[i] = rng() * 5 | 0; const r = rng(); band[i] = r < .5 ? 0 : r < .85 ? 1 : 2;
+  okSite[i] = rng() < .55; okOwner[i] = rng() < .7; okAddr[i] = rng() < .85; jit[i] = rng();
+}
+for (let n = 0; n < 20;) {            // the twenty on the last slide: mid field, where they read clearly
+  const i = (16 + (rng() * 26 | 0)) * COLS + 58 + (rng() * 44 | 0);
+  if (!twenty[i]) { twenty[i] = 1; n++; }
+}
+/* cls: 0 outside target, 1 site did not confirm, 2 no owner found, 3 address failed, 4 passed everything */
+const cls = new Uint8Array(N), inCls = new Uint32Array(N), rank = new Uint32Array(N), clsOld = new Uint8Array(N), rankOld = new Uint32Array(N);
+let counts = [0, 0, 0, 0, 0];
+const rule = { sector: 0, band: 0 };
+function evaluate() {
+  clsOld.set(cls); rankOld.set(rank); counts = [0, 0, 0, 0, 0];
+  for (let i = 0; i < N; i++) {
+    let c = 0;
+    if (sector[i] === rule.sector && band[i] === rule.band) c = !okSite[i] ? 1 : !okOwner[i] ? 2 : !okAddr[i] ? 3 : 4;
+    cls[i] = c; inCls[i] = counts[c]++;
+  }
+  const base = []; let acc = 0;
+  for (const c of [4, 3, 2, 1, 0]) { base[c] = acc; acc += counts[c]; }
+  for (let i = 0; i < N; i++) rank[i] = base[cls[i]] + inCls[i];
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const c = +el.dataset.count, n = fmt(counts[c]);
+    el.textContent = c === 0 ? n + " outside the target" : c < 4 ? n + " stopped here" : n + " " + el.dataset.word;
+  });
+  document.querySelectorAll("[data-n]").forEach(el => {     // the key in a caption: one digit per class to add up
+    let n = 0; for (const c of el.dataset.n) n += counts[+c];
+    el.textContent = fmt(n);
+  });
+}
+evaluate(); evaluate();
+
+/* ---------- formations: where each pixel sits on each slide ---------- */
+const mk = () => ({ x: new Float32Array(N), y: new Float32Array(N), s: new Float32Array(N), tone: new Uint8Array(N) });
+const A = mk(), B = mk();
+const pointer = { x: -1, y: -1, wx: -1e4, wz: -1e4 };
+addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+root.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1; });
+
+const SP = .5, ZN = 5, ZF = ZN + ROWS * SP, CAM = 3.1, STEP = .16;
+function field(r, t, o, opt) {
+  const hz = r.t, cx = r.l + r.w / 2, bottom = r.t + r.h, f = Math.max(r.h * 1.6, (r.w / 2) * ZF / (COLS * SP / 2) * 1.02), tt = t * .55;
+  let tx = -1e4, tz = -1e4;
+  if (opt.live && pointer.y > hz + 8 && pointer.y < bottom) { tz = f * CAM / (pointer.y - hz); tx = (pointer.x - cx) * tz / f; }
+  if (opt.live) {
+    if (tx < -9e3 || pointer.wx < -9e3) { pointer.wx = tx; pointer.wz = tz; }
+    else { pointer.wx += (tx - pointer.wx) * .14; pointer.wz += (tz - pointer.wz) * .14; }
+  }
+  const mx = opt.live ? pointer.wx : -1e4, mz = opt.live ? pointer.wz : -1e4;
+  let i = 0;
+  for (let gz = 0; gz < ROWS; gz++) {
+    const z = ZF - gz * SP, s = f / z, fade = Math.min(1, (ZF - z) / 10) * Math.min(1, (z - ZN + 1.2) / 2);
+    for (let gx = 0; gx < COLS; gx++, i++) {
+      const x = (gx - COLS / 2 + .5) * SP;
+      let y = Math.sin(x * .34 + tt) * Math.cos(z * .29 - tt * .8) * .62 + Math.sin((x + z) * .58 + tt * 1.4) * .26 + Math.sin(z * .9 - tt * 2.2 + Math.sin(x * .2) * 2) * .14;
+      const dx = x - mx, dz = z - mz, d2 = dx * dx + dz * dz;
+      if (d2 < 30) y += Math.exp(-d2 / 3.2) * 1.5 * (.75 + .25 * Math.sin(Math.sqrt(d2) * 3 - t * 6));
+      y = Math.round(y / STEP) * STEP;
+      const v = clamp((y + .75) / 1.9);
+      let size = Math.max(1, s * SP * (.36 + v * .3)), tone = Math.min(4, v * (.3 + .7 * fade) * 5 | 0);
+      if (opt.twenty ? twenty[i] : cls[i] === 4) { tone = 5; size *= opt.twenty ? 1.9 : 1.35; if (opt.twenty) y += .7; }
+      const sy = hz + (CAM - y) * s;
+      o.x[i] = cx + x * s; o.y[i] = sy; o.tone[i] = tone;
+      o.s[i] = sy - size / 2 > bottom ? 0 : size;
+    }
+  }
+}
+
+/* slide two: read left to right, then sort. A rule change un-sorts, re-reads and re-sorts. */
+const LONG_AGO = -1e3;                                   // a start time that makes any timed step read as finished
+const scan = { on: false, t0: 0, hadOld: false, told: true, pre: false };
+const T_UN = .45, T_SCAN = 1.7, T_SORT = .9;
+function scanPhase(t, cols) {
+  if (!scan.on) return { k: 0, old: false, col: -1, all: false };
+  let e = t - scan.t0;
+  if (scan.hadOld) { if (e < T_UN) return { k: 1 - ease(e / T_UN), old: true, col: -1, all: true }; e -= T_UN; }
+  if (e < T_SCAN) return { k: 0, old: false, col: e / T_SCAN * (cols + 3), all: false };
+  if (e < T_SCAN + T_SORT) return { k: ease((e - T_SCAN) / T_SORT), old: false, col: -1, all: true, done: true };
+  return { k: 1, old: false, col: -1, all: true, done: true };
+}
+function grid(r, t, o) {                                  // no labels drawn here: the caption carries the key
+  let GC = COLS, cy = 0;
+  for (const c of [160, 100, 80, 50]) { const k = Math.min(r.w / c, r.h / (N / c)); if (k > cy) { cy = k; GC = c; } }
+  const GR = N / GC, cxw = Math.min(r.w / GC, cy * 1.3), d = Math.max(1, cy * .62), ph = scanPhase(t, GC);
+  const x0 = r.l + cxw / 2, y0 = r.t + cy / 2;
+  for (let i = 0; i < N; i++) {
+    const gx = i % GC, gz = i / GC | 0, rk = ph.old ? rankOld[i] : rank[i], c = ph.old ? clsOld[i] : cls[i];
+    const sc = rk / GR | 0, sr = rk % GR;
+    o.x[i] = x0 + (gx + (sc - gx) * ph.k) * cxw; o.y[i] = y0 + (gz + (sr - gz) * ph.k) * cy; o.s[i] = d;
+    let tone = ph.all || gx < ph.col ? (c === 4 ? 5 : c > 0 ? 3 : 0) : 1;
+    if (ph.col >= 0 && Math.abs(gx - ph.col) < 1.6) tone = 4;
+    o.tone[i] = tone;
+  }
+  if (ph.done && !scan.told) { scan.told = true; tell(); }
+}
+const passLine = document.getElementById("passLine");
+const tell = () => { passLine.innerHTML = "<b>" + fmt(counts[4]) + "</b> of " + fmt(N) + " pass every check."; };
+function startScan(t, hadOld) {
+  scan.on = true; scan.t0 = still() ? LONG_AGO : t; scan.hadOld = hadOld; scan.told = false;
+  if (!scan.pre) passLine.textContent = "Agents are reading " + fmt(N) + " companies.";
+  scan.pre = false;                                      // pre: the answer was already given while the exhibit was out of sight
+}
+
+/* slide three: where each company stopped. One pitch for every group, so areas compare; each group carries its count. */
+function stacks(r, t, o, L) {
+  const cw = r.w / 8, maxPile = Math.max(counts[1], counts[2], counts[3], 1), LH = 24, GAP = 12;
+  let c = clamp(Math.sqrt(Math.max(1, r.h - LH * 2 - GAP) / (counts[0] / r.w + maxPile / (cw * .6))), 2, 9), cols0, rows0, pw, prow;
+  for (let k = 0; k < 30; k++) {
+    cols0 = Math.max(1, Math.floor(r.w / c)); rows0 = Math.ceil(counts[0] / cols0);
+    pw = Math.max(3, Math.floor(cw * .6 / c)); prow = Math.ceil(maxPile / pw);
+    if ((rows0 + prow) * c + LH * 2 + GAP <= r.h || c <= 2) break;
+    c = Math.max(2, c * .97);
+  }
+  const d = Math.max(1, c * .7), bandTop = r.t + LH, floor = r.t + r.h - 1;
+  const passW = Math.max(6, Math.floor(cw * 2.7 / c)), drift = reduce ? 0 : t * 14;
+  for (let i = 0; i < N; i++) {
+    const k = cls[i], n = inCls[i];
+    if (k === 0) { o.x[i] = r.l + (n % cols0 + .5) * c; o.y[i] = bandTop + ((n / cols0 | 0) + .5) * c; o.tone[i] = 1; }
+    else if (k < 4) { o.x[i] = r.l + cw * k + (n % pw + .5) * c; o.y[i] = floor - ((n / pw | 0) + .5) * c; o.tone[i] = 3; }
+    else { o.x[i] = r.l + cw * 4 + ((n % passW) * c + drift) % (passW * c) + c / 2; o.y[i] = floor - ((n / passW | 0) + .5) * c; o.tone[i] = 5; }
+    o.s[i] = d;
+  }
+  if (!L) return;
+  const wide = cw > 110;
+  L.push({ x: r.l, y: r.t + 16, text: fmt(counts[0]) + " outside the target", tone: 4 });
+  for (let k = 1; k < 4; k++) L.push({ x: r.l + cw * k, y: floor - Math.ceil(counts[k] / pw) * c - 8, text: fmt(counts[k]) + (wide ? " stopped" : ""), tone: 4 });
+  L.push({ x: r.l + cw * 4, y: floor - Math.ceil(counts[4] / passW) * c - 8, text: fmt(counts[4]) + (wide ? " drafted, approved and sent" : " passed"), tone: 5 });
+}
+
+/* slide four: a first month. row, then which of days 1 to 30 are lit; day 1 is a Monday */
+const weekday = d => (d - 1) % 7 < 5;
+const CAL = [d => d === 1 || d === 5 ? 2 : 0, d => d <= 7 ? 3 : 1, d => d <= 5 ? 1 : 0, d => d >= 2 && d <= 5 ? 1 : 0, d => d >= 8 && weekday(d) ? 1 : 0, d => d >= 8 && weekday(d) ? 1 : 0, d => d % 7 === 5 ? 1 : 0];
+const SUB = 6, PER = SUB * SUB, CAL_N = 7 * 30 * PER;
+let calOn = false, calT0 = 0;
+function calendar(r, t, o, L) {
+  const gut = wideMQ.matches ? 0 : 22, x0 = r.l + gut;    // narrow: the rows are numbered to match the list above
+  const cw = (r.w - gut) / 30, ch = r.h / 7, px = cw / (SUB + 1.3), py = ch / (SUB + 1.3), d = Math.max(1, Math.min(px, py) * .7);
+  const shown = !calOn ? 0 : still() ? 31 : (t - calT0) * 26;
+  if (L && gut) for (let row = 0; row < 7; row++) L.push({ x: r.l, y: r.t + row * ch + ch / 2 + 5, text: String(row + 1), col: "#b4bcee" });
+  for (let i = 0; i < N; i++) {
+    if (i >= CAL_N) { o.x[i] = r.l + r.w * jit[i]; o.y[i] = r.t + r.h; o.s[i] = 0; o.tone[i] = 0; continue; }
+    const cell = i / PER | 0, sub = i % PER, day = cell % 30, row = cell / 30 | 0;
+    o.x[i] = x0 + day * cw + (cw - px * SUB) / 2 + (sub % SUB + .5) * px;
+    o.y[i] = r.t + row * ch + (ch - py * SUB) / 2 + ((sub / SUB | 0) + .5) * py;
+    o.s[i] = d;
+    const a = day < shown ? CAL[row](day + 1) : 0;
+    o.tone[i] = a === 2 ? 5 : a === 3 ? 2 : a === 1 ? 4 : 0;
+  }
+}
+
+/* slide five: the sphere */
+const sph = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5)); sph[i * 3] = Math.cos(a) * rr; sph[i * 3 + 1] = y; sph[i * 3 + 2] = Math.sin(a) * rr; }
+const OPERATOR = N / 2 + 37 | 0;
+function sphere(r, t, o) {
+  const cx = r.l + r.w / 2, cy = r.t + r.h / 2, R = Math.min(r.w, r.h) * .4, ry = t * .3, rx = .35, q = Math.max(3, R / 46);
+  const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+  for (let i = 0; i < N; i++) {
+    const px = sph[i * 3], py = sph[i * 3 + 1], pz = sph[i * 3 + 2];
+    const w = 1 + .09 * Math.sin(py * 7 + t * 1.8) * Math.sin(Math.atan2(pz, px) * 4 - t * .9);
+    const x1 = (px * cY + pz * sY) * w, z1 = (-px * sY + pz * cY) * w, y2 = py * w * cX - z1 * sX, z2 = py * w * sX + z1 * cX;
+    const k = 2.6 / (2.6 + z2), d = (1 - z2) / 2;
+    o.x[i] = Math.round((cx + x1 * R * k) / q) * q; o.y[i] = Math.round((cy + y2 * R * k) / q) * q;
+    o.s[i] = q * (d > .6 ? .86 : d > .3 ? .64 : .44); o.tone[i] = Math.min(4, d * 5 | 0);
+    if (i === OPERATOR) { o.tone[i] = 5; o.s[i] = q * 2.4; }
+  }
+}
+
+const FORM = {
+  field: (r, t, o) => field(r, t, o, { live: true }),
+  grid, stacks, calendar, sphere,
+  strip: (r, t, o) => field(r, t, o, {}),
+  twenty: (r, t, o) => field(r, t, o, { live: true, twenty: true }),
+};
+const forms = slides.map(s => FORM[s.dataset.f]);
+const GROUNDS = ["cobalt", "navy", "paper", "yellow"];
+const PAL = [
+  ["#3547ee", "#4d60f6", "#7585ff", "#a9b4ff", "#f6f5f0", "#ffd83a"],
+  ["#161d57", "#222c80", "#2f43f0", "#7f8eff", "#f6f5f0", "#ffd83a"],
+  ["#e4e5f0", "#cdd1f2", "#a3acf5", "#6474f3", "#2233e6", "#0a0f3c"],
+  ["#f6cb24", "#ebbc10", "#dcaa00", "#fff0a3", "#fffbe8", "#2233e6"],
+];
+const ground = slides.map(s => GROUNDS.indexOf(s.dataset.ground));
+
+/* ---------- layout cache ---------- */
+const cv = document.getElementById("px"), ctx = cv.getContext("2d");
+let vw = 0, vh = 0, tops = [], rects = [];
+function measure() {
+  const dpr = Math.min(devicePixelRatio || 1, 2); vw = innerWidth; vh = innerHeight;
+  if (cv.width !== Math.round(vw * dpr) || cv.height !== Math.round(vh * dpr)) { cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sy = scrollY;
+  tops = slides.map(s => s.getBoundingClientRect().top + sy);
+  rects = exhibits.map(e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top + sy, w: b.width, h: b.height }; });
+  sizeGlyphs();
+}
+
+/* ---------- chrome state: tracker, pager, grounds ---------- */
+const links = [...document.querySelectorAll(".tracker a")], pn = document.getElementById("pn"), prev = document.getElementById("prev"), nx = document.getElementById("nx");
+let active = -1, barGround = "";
+function setActive(i, g) {
+  if (g !== barGround) { barGround = g; root.dataset.ground = g; document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim(); }
+  if (i === active) return;
+  active = i;
+  links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
+  pn.textContent = i + 1; prev.disabled = i === 0; nx.disabled = i === S - 1;
+  root.toggleAttribute("data-last", i === S - 1);
+  if (history.replaceState) history.replaceState(null, "", "#" + slides[i].id);
+}
+const go = i => slides[clamp(i, 0, S - 1)].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+links.forEach((a, k) => a.addEventListener("click", e => { e.preventDefault(); go(k); }));
+document.querySelector(".brand").addEventListener("click", e => { e.preventDefault(); go(0); });
+document.querySelector(".act").addEventListener("click", e => { e.preventDefault(); go(S - 1); setTimeout(() => document.getElementById("who-input").focus({ preventScroll: true }), reduce ? 0 : 650); });
+prev.addEventListener("click", () => go(active - 1)); nx.addEventListener("click", () => go(active + 1));
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const deck = deckMQ.matches, k = e.key;
+  if (k === "ArrowRight" || (deck && (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey && e.target.tagName !== "BUTTON" && e.target.tagName !== "A")))) { e.preventDefault(); go(active + 1); }
+  else if (k === "ArrowLeft" || (deck && (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)))) { e.preventDefault(); go(active - 1); }
+  else if (deck && k === "Home") { e.preventDefault(); go(0); }
+  else if (deck && k === "End") { e.preventDefault(); go(S - 1); }
+});
+
+/* ---------- the target sentence ---------- */
+let now = 0;
+const rSector = document.getElementById("rSector"), rSize = document.getElementById("rSize");
+function onRule() {
+  rule.sector = rSector.selectedIndex; rule.band = rSize.selectedIndex; evaluate();
+  if (scan.on) startScan(now, !still());                 // already read once: un-sort, re-read, re-sort
+  else {
+    const r = rects[1], on = r.t - scrollY < vh && r.t + r.h - scrollY > 0;
+    if (!on) { tell(); scan.pre = true; }                // exhibit out of sight: give the answer now, the read runs when it scrolls in
+    else if (!deckMQ.matches && !ent[1]) { ent[1] = 1; arr[1] = now; }   // partly in view: bring it in now
+  }
+  kick();
+}
+rSector.addEventListener("change", onRule); rSize.addEventListener("change", onRule);
+
+/* ---------- the ask ---------- */
+const ask = document.getElementById("ask"), who = document.getElementById("who-input"), msg = document.getElementById("askMsg");
+document.getElementById("mail").href = "mailto:" + EMAIL; document.getElementById("mail").textContent = EMAIL;
+ask.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = who.value.trim();
+  if (!v) { msg.className = "err"; msg.textContent = "Add a sentence about who you sell to, then try again."; who.setAttribute("aria-invalid", "true"); who.focus(); return; }
+  who.removeAttribute("aria-invalid"); msg.className = "";
+  msg.textContent = "Your email app should open with the request. If it doesn't, email me at " + EMAIL + ".";
+  location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Closeread: sample list request") + "&body=" + encodeURIComponent("Who we sell to: " + v);
+});
+who.addEventListener("input", () => { if (msg.className === "err") { msg.className = ""; msg.textContent = ""; who.removeAttribute("aria-invalid"); } });
+
+/* ---------- stage glyphs: 11 by 11 dot matrix, one pattern per stage ---------- */
+const GN = 11, GM = 5, CHECK = ["2,5", "3,6", "4,7", "5,6", "6,5", "7,4", "8,3"];
+const GLYPH = {
+  signal: (i, j, t) => { const d = Math.hypot(i - GM, j - GM), r = (t * 3.2) % 8; return d < .8 ? 2 : Math.abs(d - r) < .6 ? 1 - r / 8 : .1; },
+  scan: (i, j, t) => { const r = Math.floor((t * 5) % (GN + 3)), on = ((i * 7 + j * 13) % 5) < 2; return j === r ? 2 : j < r && on ? .6 : .1; },
+  filter: (i, j, t) => { const keep = ((i * 5 + j * 3) % 7) === 0, ph = (t * .5) % 1; return keep ? 2 : Math.max(.08, .65 * (1 - ph * 1.6)); },
+  check: (i, j, t) => { const k = CHECK.indexOf(i + "," + j), n = Math.floor((t * 6) % 14); return k >= 0 && k <= n ? 2 : .1; },
+  type: (i, j, t) => { if (j % 2 === 0 || i === 0 || i === GN - 1) return .06; const idx = ((j - 1) / 2) * (GN - 2) + i - 1, n = Math.floor((t * 9) % 60); return idx === n ? 2 : idx < n && (i * 3 + j) % 6 ? .65 : .06; },
+  gate: (i, j, t) => { const gap = Math.round((Math.sin(t * 1.6) + 1) / 2 * 3), bar = i === GM; return bar && Math.abs(j - GM) > gap ? 2 : !bar && j === GM && ((i + Math.floor(t * 5)) % 4 === 0) && (i < GM || gap > 0) ? .95 : .08; },
+  send: (i, j, t) => { const p = ((i - Math.floor(t * 7)) % 6 + 6) % 6, a = Math.abs(j - GM); return a <= 3 && p === 3 - a ? (a === 0 ? 2 : .85) : .08; },
+  bars: (i, j, t) => { if (i % 2 === 0) return .05; const h = 2 + ((Math.sin(t * 1.3 + i * .9) + 1) / 2) * (2 + i * .6); return GN - 1 - j < h ? (i === 9 ? 2 : .65) : .07; },
+};
+const GCELL = 4, GDOT = 3, GSIZE = GN * GCELL;           // 44 CSS px, a whole number of device pixels per dot
+const glyphs = [...document.querySelectorAll("canvas[data-glyph]")].map(c => ({ c, ctx: c.getContext("2d"), fn: GLYPH[c.dataset.glyph], you: c.dataset.glyph === "gate" }));
+function sizeGlyphs() {
+  const dpr = clamp(Math.round(devicePixelRatio || 1), 1, 3);
+  for (const g of glyphs) if (g.c.width !== GSIZE * dpr) { g.c.width = g.c.height = GSIZE * dpr; g.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+}
+function drawGlyphs(t) {
+  for (const g of glyphs) {
+    g.ctx.clearRect(0, 0, GSIZE, GSIZE);
+    for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) {
+      const v = g.fn(i, j, reduce ? 1.7 : t);
+      g.ctx.fillStyle = v >= 2 ? (g.you ? "#ffd83a" : "#f6f5f0") : "rgba(246,245,240," + clamp(v, .16, g.you ? 1 : .7) + ")";
+      g.ctx.fillRect(i * GCELL, j * GCELL, GDOT, GDOT);
+    }
+  }
+}
+
+/* ---------- the frame: place every pixel, draw by ground and tone ---------- */
+const bx = new Float32Array(N), by = new Float32Array(N), bs = new Float32Array(N), bb = new Uint8Array(N), used = new Uint8Array(24);
+const LA = [], LB = [];                                  // direct labels of the two formations in play
+const ent = new Uint8Array(S), arr = new Float64Array(S), T_IN = .9;   // free scroll: has exhibit i come in, and when
+let e1 = 1e9, e2 = 1e9, g0 = 0, g1 = 0, g2 = 0, cx0 = 0, cy0 = 0, cx1 = 0, cy1 = 0;
+/* F to T by p, staggered per pixel. g is one ground for all, or -1 to take the ground under each pixel's top edge */
+function plot(F, T, p, g) {
+  used.fill(0);
+  for (let n = 0; n < N; n++) {
+    let x = F.x[n], y = F.y[n], s = F.s[n], tone = F.tone[n];
+    if (T) {
+      let e = p * 1.4 - jit[n] * .4; e = e <= 0 ? 0 : e >= 1 ? 1 : ease(e);
+      x += (T.x[n] - x) * e; y += (T.y[n] - y) * e; s += (T.s[n] - s) * e; if (e > .5) tone = T.tone[n];
+    }
+    if (s < .45 || y < cy0 || y > cy1 || x < cx0 || x > cx1) { bb[n] = 255; continue; }
+    s = Math.max(1, Math.round(s));
+    bx[n] = Math.round(x - s / 2); by[n] = Math.round(y - s / 2); bs[n] = s;
+    const yt = by[n], b = (g >= 0 ? g : yt < e1 ? g0 : yt < e2 ? g1 : g2) + tone;
+    bb[n] = b; used[b] = 1;
+  }
+  for (let b = 0; b < 24; b++) {
+    if (!used[b]) continue;
+    ctx.fillStyle = PAL[b / 6 | 0][b % 6];
+    for (let n = 0; n < N; n++) if (bb[n] === b) ctx.fillRect(bx[n], by[n], bs[n], bs[n]);
+  }
+}
+function drawLabels(L, g, alpha) {
+  if (!L.length || alpha <= 0) return;
+  ctx.globalAlpha = Math.min(1, alpha); ctx.font = '650 15px Archivo, Arial, sans-serif'; ctx.textBaseline = "alphabetic";
+  for (const l of L) { ctx.fillStyle = l.col || PAL[g][l.tone]; ctx.fillText(l.text, Math.round(l.x), Math.round(l.y)); }
+  ctx.globalAlpha = 1;
+}
+/* one-time starts once an exhibit has formed */
+function arrive(i, t) {
+  if (i === 1 && !scan.on) startScan(t, false);
+  if (i === 3 && !calOn) { calOn = true; calT0 = t; }
+}
+let raf = 0, clock = 0, lastMs = 0;
+function frame(ms) {
+  raf = 0;
+  const dt = lastMs ? Math.min(.25, (ms - lastMs) / 1000) : 0; lastMs = ms;   // capped, so a tab that was hidden does not jump
+  if (!still()) clock += dt;
+  const t = now = clock, sy = scrollY;
+
+  /* chrome follows the slide under the middle of the screen; the bar takes the ground right under it */
+  let mid = 0; while (mid < S - 1 && tops[mid + 1] <= sy + vh * .5) mid++;
+  let top = 0; while (top < S - 1 && tops[top + 1] <= sy + 40) top++;
+  setActive(mid, slides[top].dataset.ground);
+
+  const view = r => ({ l: r.l, t: r.t - sy, w: r.w, h: r.h });
+  ctx.clearRect(0, 0, vw, vh);
+  if (deckMQ.matches) {
+    /* deck: one population, blended from slide to slide by the scroll between them */
+    let i = 0; while (i < S - 1 && sy >= tops[i + 1] - .5) i++;
+    let p = i < S - 1 ? clamp((sy - tops[i]) / (tops[i + 1] - tops[i])) : 0;
+    if (reduce) p = p < .5 ? 0 : 1; else if (p < .004) p = 0; else if (p > .996) p = 1;
+    const settled = p === 0 ? i : p === 1 ? i + 1 : -1;
+    if (settled >= 0) arrive(settled, t);
+    LA.length = LB.length = 0;
+    forms[i](view(rects[i]), t, A, LA);
+    const blend = p > 0 && i < S - 1;
+    if (blend) forms[i + 1](view(rects[i + 1]), t, B, LB);
+    /* which ground is under a pixel: up to three slide edges can be on screen */
+    let a = 0; while (a < S - 1 && tops[a + 1] <= sy) a++;
+    e1 = a + 1 < S ? tops[a + 1] - sy : 1e9; e2 = a + 2 < S ? tops[a + 2] - sy : 1e9;
+    g0 = ground[a] * 6; g1 = ground[Math.min(S - 1, a + 1)] * 6; g2 = ground[Math.min(S - 1, a + 2)] * 6;
+    cx0 = cy0 = -20; cx1 = vw + 20; cy1 = vh + 20;
+    plot(A, blend ? B : null, p, -1);
+    drawLabels(LA, ground[i], blend ? 1 - p * 5 : 1);
+    if (blend) drawLabels(LB, ground[i + 1], (p - .8) * 5);
+  } else {
+    /* free scroll: every exhibit on screen is drawn in its own box, so the pixels never pass behind a word.
+       An exhibit comes in on a timer once about a third of it is in view, then stays formed. */
+    for (let i = 0; i < S; i++) {
+      const r = view(rects[i]);
+      if (r.t > vh || r.t + r.h < 0) continue;
+      if (!ent[i] && (i === 0 || still() || vh - r.t >= Math.min(r.h, vh) * .3)) { ent[i] = 1; arr[i] = i === 0 ? LONG_AGO : t; }
+      if (!ent[i]) continue;
+      const k = still() ? 1 : clamp((t - arr[i]) / T_IN);
+      if (k >= 1) arrive(i, t);
+      LA.length = 0;
+      forms[i](r, t, A, LA);
+      if (k < 1) forms[i - 1](view(rects[i - 1]), t, B);
+      cx0 = r.l - 4; cy0 = r.t - 4; cx1 = r.l + r.w + 4; cy1 = r.t + r.h + 4;
+      ctx.save(); ctx.beginPath(); ctx.rect(r.l, r.t, r.w, r.h); ctx.clip();   // the box exactly: nothing may land on the next slide
+      if (k < 1) plot(B, A, k, ground[i] * 6); else plot(A, null, 0, ground[i] * 6);
+      drawLabels(LA, ground[i], still() ? 1 : (t - arr[i] - T_IN) / .3);
+      ctx.restore();
+    }
+  }
+  if (tops[2] - sy < vh && tops[3] - sy > 0) drawGlyphs(t);
+  if (!still()) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+const relayout = () => { measure(); kick(); };
+addEventListener("resize", relayout); addEventListener("scroll", kick, { passive: true });
+deckMQ.addEventListener("change", relayout);
+if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.querySelector("main"));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+/* ---------- pause: stops the clock; anything part way through a timed step is finished first ---------- */
+const pauseBtns = [...document.querySelectorAll(".pause")];
+function setPaused(v) {
+  paused = v;
+  if (v) { if (scan.on) { scan.t0 = LONG_AGO; scan.hadOld = false; } if (calOn) calT0 = LONG_AGO; for (let i = 0; i < S; i++) if (ent[i]) arr[i] = LONG_AGO; }
+  else lastMs = 0;
+  root.toggleAttribute("data-paused", v);
+  pauseBtns.forEach(b => b.setAttribute("aria-label", v ? "Play the animation" : "Pause the animation"));
+  kick();
+}
+pauseBtns.forEach(b => b.addEventListener("click", () => setPaused(!paused)));
+
+measure(); drawGlyphs(0); kick();
+})();
+</script>
+</body>
+</html>
